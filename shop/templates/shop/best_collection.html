@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>🔥 Best Collection 🔥</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+        <div class="product-card">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="https://via.placeholder.com/180" alt="No Image">
+            {% endif %}
+            <div class="product-info">
+                <h3>{{ product.name }}</h3>
+                <p>৳{{ product.price }}</p>
+                <a href="#" class="buy-btn">Buy Now</a>
+            </div>
+        </div>
+    {% empty %}
+        <p style="text-align:center;">No products in Best Collection yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}
+

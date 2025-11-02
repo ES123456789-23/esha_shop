@@ -1,0 +1,21 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2>About ESHA SHOP 🎁</h2>
+
+<p>Welcome to <strong>ESHA SHOP 🎁</strong> – your ultimate destination for beautiful, high-quality gifts! 🎉</p>
+
+<p>Discover a wide range of products that are perfect for every occasion – birthdays, anniversaries, love notes, and more! 💖</p>
+
+<p>✨ Why shop with us? ✨</p>
+<ul>
+    <li>Exclusive designs you won’t find anywhere else.</li>
+    <li>Premium quality at affordable prices.</li>
+    <li>Fast delivery straight to your doorstep.</li>
+    <li>Special “Best Collection” picks chosen just for you!</li>
+</ul>
+
+<p>🎁 Browse our <a href="{% url 'best_collection' %}">Best Collection</a> or <a href="{% url 'home' %}">all products</a> and pick your favorites today!</p>
+
+<p>💳 Easy and safe checkout – make your loved ones smile with the perfect gift!</p>
+{% endblock %}
