@@ -1,0 +1,26 @@
+{% extends 'shop/base.html' %}
+
+{% block content %}
+<h2 style="text-align:center; margin-bottom:20px;">Order: {{ product.name }}</h2>
+
+<form method="POST" style="max-width:400px; margin:auto; background:#fff; padding:20px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    {% csrf_token %}
+
+    <div style="margin-bottom:15px;">
+        <label for="id_customer_name" style="font-weight:600; display:block; margin-bottom:5px;">Customer Name:</label>
+        {{ form.customer_name }}
+    </div>
+
+    <div style="margin-bottom:15px;">
+        <label for="id_phone_number" style="font-weight:600; display:block; margin-bottom:5px;">Phone Number:</label>
+        {{ form.phone_number }}
+    </div>
+
+    <div style="margin-bottom:15px;">
+        <label for="id_address" style="font-weight:600; display:block; margin-bottom:5px;">Address:</label>
+        {{ form.address }}
+    </div>
+
+    <button type="submit" style="padding:10px 20px; background:#007b5e; color:#fff; border:none; border-radius:5px;">Place Order</button>
+</form>
+{% endblock %}

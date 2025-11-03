@@ -20,6 +20,7 @@
         .product-info p { font-size:16px; color:#007b5e; font-weight:600; }
         .buy-btn { display:inline-block; margin-top:10px; padding:8px 15px; background-color:#007b5e; color:#fff; border-radius:8px; text-decoration:none; transition:0.2s; }
         .buy-btn:hover { background-color:#005f46; }
+        .input-field { width:100%; padding:8px; margin-bottom:10px; border-radius:5px; border:1px solid #ccc; }
     </style>
 </head>
 <body>
@@ -28,7 +29,7 @@
         <nav>
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'about' %}">About</a>
-            <a href="{% url 'best_collection' %}">Best Collection</a>  <!-- Added -->
+            <a href="{% url 'best_collection' %}">Best Collection</a>
         </nav>
     </header>
     <div class="container">
@@ -36,4 +37,3 @@
     </div>
 </body>
 </html>
-

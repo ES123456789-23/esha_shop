@@ -1,7 +1,16 @@
 {% extends 'shop/base.html' %}
 
 {% block content %}
-<h2>🔥 Best Collection 🔥</h2>
+<!-- Search & Filter -->
+<form method="GET" style="margin-bottom:20px; text-align:center;">
+    <input type="text" name="q" placeholder="Search products..." value="{{ request.GET.q }}" style="padding:8px; width:200px;">
+    <select name="category" style="padding:8px;">
+        <option value="">All Categories</option>
+        <option value="Love" {% if request.GET.category == 'Love' %}selected{% endif %}>Love</option>
+        <option value="Birthday" {% if request.GET.category == 'Birthday' %}selected{% endif %}>Birthday</option>
+    </select>
+    <button type="submit" style="padding:8px 15px; background:#007b5e; color:#fff; border:none; border-radius:5px;">Filter</button>
+</form>
 
 <div class="product-grid">
     {% for product in products %}
@@ -14,12 +23,11 @@
             <div class="product-info">
                 <h3>{{ product.name }}</h3>
                 <p>৳{{ product.price }}</p>
-                <a href="#" class="buy-btn">Buy Now</a>
+                <a href="{% url 'place_order' product.id %}" class="buy-btn">Buy Now</a>
             </div>
         </div>
     {% empty %}
-        <p style="text-align:center;">No products in Best Collection yet.</p>
+        <p style="text-align:center;">No products available.</p>
     {% endfor %}
 </div>
 {% endblock %}
-
